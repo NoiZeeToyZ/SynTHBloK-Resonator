@@ -500,7 +500,8 @@ struct FilterModeOLED : TransparentWidget {
 
     FilterModeOLED(SynTHBloKFILTERModule* m) {
         module = m;
-        font = APP->window->loadFont(asset::system("res/fonts/ShareTechMono-Regular.ttf"));
+        // the font loads at the first draw (Nov 24 2026): a headless Rack has no window, and loading it here crashed
+        // Rack -h as soon as a patch with a Resonator was opened
         box.size = Vec(36.6, 14);
     }
 
@@ -535,6 +536,8 @@ struct FilterModeOLED : TransparentWidget {
         int bt = module ? clamp(module->bodyType, 0, 3) : 0;
         const char* text = bodyNames[bt];
 
+        if (!font) font = APP->window->loadFont(asset::system("res/fonts/ShareTechMono-Regular.ttf"));
+        if (!font) return;
         nvgFontSize(vg, 9.f);
         nvgFontFaceId(vg, font->handle);
         nvgFillColor(vg, nvgRGBA(255, 240, 180, 255));
