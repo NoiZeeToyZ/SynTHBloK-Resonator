@@ -570,6 +570,8 @@ struct SynTHBloKFILTERWidget : ModuleWidget {
         // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
         addStdScrews(this);
         addNztFooter(this);
+        addOutPlate(this, 22.15f, 105.2f, 62.19f, 119.6f);   // (Nov 28 2026, Nick) bottom row like MORPH: L IN R, then the plate: L OUT R + ENV + BODY, 10 mm pitch
+           // output plate: audio out BODY
 
         const float x0 = 10.52f;   // polish Nov 29 2026: grid centred on the 66.04 mm panel (was 0.73 mm right)
         const float x1 = 25.52f;
@@ -607,10 +609,10 @@ addInput(createInputCentered<BlackJack>(mm2px(Vec(x2, 54.0)), module, SynTHBloKF
 addInput(createInputCentered<BlackJack>(mm2px(Vec(x3, 54.0)), module, SynTHBloKFILTERModule::MIX_KNOB_CV_INPUT));
 
         // ROW 3 — INPUTS (y = 66)
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x0, 70.5)), module, SynTHBloKFILTERModule::IN_L_INPUT));
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x1, 70.5)), module, SynTHBloKFILTERModule::IN_R_INPUT));
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x2, 70.5)), module, SynTHBloKFILTERModule::CUTOFF_CV_INPUT));
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x3, 70.5)), module, SynTHBloKFILTERModule::RES_CV_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(7.17f, 113)), module, SynTHBloKFILTERModule::IN_L_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(17.17f, 113)), module, SynTHBloKFILTERModule::IN_R_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(x1, 70.5)), module, SynTHBloKFILTERModule::CUTOFF_CV_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(x2, 70.5)), module, SynTHBloKFILTERModule::RES_CV_INPUT));
 
         // ROW 4 — MORE INPUTS (y = 81)
 addInput(createInputCentered<BlackJack>(mm2px(Vec(x0, 89)), module, SynTHBloKFILTERModule::VOCT_INPUT));
@@ -619,12 +621,12 @@ addInput(createInputCentered<BlackJack>(mm2px(Vec(x2, 89)), module, SynTHBloKFIL
 addInput(createInputCentered<BlackJack>(mm2px(Vec(x3, 89)), module, SynTHBloKFILTERModule::STRIKE_CV_INPUT));
 
         // ROW 5 — OUTPUTS (y = 108)
-addOutput(createOutputCentered<BlackJack>(mm2px(Vec(x0, 113)), module, SynTHBloKFILTERModule::OUT_L_OUTPUT));
-addOutput(createOutputCentered<BlackJack>(mm2px(Vec(x1, 113)), module, SynTHBloKFILTERModule::OUT_R_OUTPUT));
-addOutput(createOutputCentered<BlackJack>(mm2px(Vec(x2, 113)), module, SynTHBloKFILTERModule::ENV_OUTPUT));
+addOutput(createOutputCentered<BlackJack>(mm2px(Vec(27.17f, 113)), module, SynTHBloKFILTERModule::OUT_L_OUTPUT));
+addOutput(createOutputCentered<BlackJack>(mm2px(Vec(37.17f, 113)), module, SynTHBloKFILTERModule::OUT_R_OUTPUT));
+addOutput(createOutputCentered<BlackJack>(mm2px(Vec(47.17f, 113)), module, SynTHBloKFILTERModule::ENV_OUTPUT));
 
         // HP OUT (y = 118)
-        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(x3, 113)), module, SynTHBloKFILTERModule::HP_OUTPUT));
+        addOutput(createOutputCentered<BlackJack>(mm2px(Vec(57.17f, 113)), module, SynTHBloKFILTERModule::HP_OUTPUT));
 
         // ------------------------------------------------------------
         // KNOB LEDs (tiny RGB) — above knobs
@@ -637,10 +639,10 @@ addOutput(createOutputCentered<BlackJack>(mm2px(Vec(x2, 113)), module, SynTHBloK
         // ------------------------------------------------------------
         // JACK LEDs — ROW 3 (y = 69)
         // ------------------------------------------------------------
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x0, 76.5)), module, SynTHBloKFILTERModule::IN_L_LED_R));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x1, 76.5)), module, SynTHBloKFILTERModule::IN_R_LED_R));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x2, 76.5)), module, SynTHBloKFILTERModule::CUTOFF_CV_LED_R));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x3, 76.5)), module, SynTHBloKFILTERModule::RES_CV_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(7.17f, 118)), module, SynTHBloKFILTERModule::IN_L_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(17.17f, 118)), module, SynTHBloKFILTERModule::IN_R_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x1, 76.5)), module, SynTHBloKFILTERModule::CUTOFF_CV_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x2, 76.5)), module, SynTHBloKFILTERModule::RES_CV_LED_R));
 
         // ------------------------------------------------------------
         // JACK LEDs — ROW 4 (y = 83)
@@ -653,10 +655,10 @@ addOutput(createOutputCentered<BlackJack>(mm2px(Vec(x2, 113)), module, SynTHBloK
         // ------------------------------------------------------------
         // JACK LEDs — ROW 5 (y = 110)
         // ------------------------------------------------------------
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x0, 118)), module, SynTHBloKFILTERModule::OUT_L_LED_R));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x1, 118)), module, SynTHBloKFILTERModule::OUT_R_LED_R));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x2, 118)), module, SynTHBloKFILTERModule::ENV_LED_R));
-        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(x3, 118)), module, SynTHBloKFILTERModule::HP_OUT_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(27.17f, 118)), module, SynTHBloKFILTERModule::OUT_L_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(37.17f, 118)), module, SynTHBloKFILTERModule::OUT_R_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(47.17f, 118)), module, SynTHBloKFILTERModule::ENV_LED_R));
+        addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(57.17f, 118)), module, SynTHBloKFILTERModule::HP_OUT_LED_R));
     }
 };
 
