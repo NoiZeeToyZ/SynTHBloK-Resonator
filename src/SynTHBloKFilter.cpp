@@ -567,15 +567,14 @@ struct SynTHBloKFILTERWidget : ModuleWidget {
         using namespace rack::componentlibrary;
 
         // Screws
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(62.54f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 125.f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(62.54f, 125.f))));
+        // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
+        addStdScrews(this);
+        addNztFooter(this);
 
-        const float x0 = 11.25f;
-        const float x1 = 26.25f;
-        const float x2 = 41.25f;
-        const float x3 = 56.25f;
+        const float x0 = 10.52f;   // polish Nov 29 2026: grid centred on the 66.04 mm panel (was 0.73 mm right)
+        const float x1 = 25.52f;
+        const float x2 = 40.52f;
+        const float x3 = 55.52f;
 
         // ROW 1 — KNOBS (y = 22)
         addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x0, 22)), module, SynTHBloKFILTERModule::CUTOFF_PARAM));
@@ -597,15 +596,15 @@ struct SynTHBloKFILTERWidget : ModuleWidget {
 
         // OLED
         auto* modeOLED = new FilterModeOLED(module);
-        modeOLED->box.pos = mm2px(Vec(23.8, 35.3));
+        modeOLED->box.pos = mm2px(Vec(23.07, 35.3));
         addChild(modeOLED);
 
 // NEW ROW — KNOB CV INPUTS (2 mm below DECAY row)
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x0, 52.5)), module, SynTHBloKFILTERModule::CUTOFF_KNOB_CV_INPUT));
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x1, 52.5)), module, SynTHBloKFILTERModule::RES_KNOB_CV_INPUT));
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x2, 52.5)), module, SynTHBloKFILTERModule::DRIVE_KNOB_CV_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(x0, 54.0)), module, SynTHBloKFILTERModule::CUTOFF_KNOB_CV_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(x1, 54.0)), module, SynTHBloKFILTERModule::RES_KNOB_CV_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(x2, 54.0)), module, SynTHBloKFILTERModule::DRIVE_KNOB_CV_INPUT));
 
-addInput(createInputCentered<BlackJack>(mm2px(Vec(x3, 52.5)), module, SynTHBloKFILTERModule::MIX_KNOB_CV_INPUT));
+addInput(createInputCentered<BlackJack>(mm2px(Vec(x3, 54.0)), module, SynTHBloKFILTERModule::MIX_KNOB_CV_INPUT));
 
         // ROW 3 — INPUTS (y = 66)
 addInput(createInputCentered<BlackJack>(mm2px(Vec(x0, 70.5)), module, SynTHBloKFILTERModule::IN_L_INPUT));
