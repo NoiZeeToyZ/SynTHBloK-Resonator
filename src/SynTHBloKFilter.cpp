@@ -570,6 +570,7 @@ struct SynTHBloKFILTERWidget : ModuleWidget {
         // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
         addStdScrews(this);
         addNztFooter(this);
+        addLightSwap(this, "res/SynTHBloKFilter.svg");   // LIGHT PANEL (Dec 5 2026): the menu's light face
         addOutPlate(this, 22.15f, 105.2f, 62.19f, 119.6f);   // (Nov 28 2026, Nick) bottom row like MORPH: L IN R, then the plate: L OUT R + ENV + BODY, 10 mm pitch
            // output plate: audio out BODY
 
@@ -579,13 +580,13 @@ struct SynTHBloKFILTERWidget : ModuleWidget {
         const float x3 = 55.52f;
 
         // ROW 1 — KNOBS (y = 22)
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x0, 22)), module, SynTHBloKFILTERModule::CUTOFF_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x1, 22)), module, SynTHBloKFILTERModule::RES_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x2, 22)), module, SynTHBloKFILTERModule::DRIVE_PARAM));
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x3, 22)), module, SynTHBloKFILTERModule::MIX_PARAM));
+        addParam(createParamCentered<NztGK_M>(mm2px(Vec(x0, 22)), module, SynTHBloKFILTERModule::CUTOFF_PARAM));
+        addParam(createParamCentered<NztGK_M>(mm2px(Vec(x1, 22)), module, SynTHBloKFILTERModule::RES_PARAM));
+        addParam(createParamCentered<NztGK_M>(mm2px(Vec(x2, 22)), module, SynTHBloKFILTERModule::DRIVE_PARAM));
+        addParam(createParamCentered<NztGK_M>(mm2px(Vec(x3, 22)), module, SynTHBloKFILTERModule::MIX_PARAM));
 
         // ROW 2 — DECAY / MODE / STRIKE (y = 37)
-        addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(x0, 39)), module, SynTHBloKFILTERModule::DECAY_PARAM));
+        addParam(createParamCentered<NztGK_M>(mm2px(Vec(x0, 39)), module, SynTHBloKFILTERModule::DECAY_PARAM));
         
         // MODE BUTTON LEDs + BUTTON
         addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(
@@ -660,7 +661,8 @@ addOutput(createOutputCentered<BlackJack>(mm2px(Vec(47.17f, 113)), module, SynTH
         addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(47.17f, 118)), module, SynTHBloKFILTERModule::ENV_LED_R));
         addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(57.17f, 118)), module, SynTHBloKFILTERModule::HP_OUT_LED_R));
     }
+    void appendContextMenu(Menu* menu) override { addLightMenu(menu, module); }   // LIGHT PANEL (Dec 5 2026)
 };
 
 Model* modelSynTHBloKFilter =
-    createModel<SynTHBloKFILTERModule, SynTHBloKFILTERWidget>("Resonator");
+    createModel<WithLight<SynTHBloKFILTERModule>, SynTHBloKFILTERWidget>("Resonator");
